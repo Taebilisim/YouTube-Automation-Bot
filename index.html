@@ -201,7 +201,7 @@
   </div>
 
   <div class="toolbar">
-    <span id="refreshInfo">Otomatik yenileme: 30 sn</span>
+    <span id="refreshInfo">Otomatik yenileme: 5 sn • Başlatılıyor...</span>
     <div style="display:flex; gap:8px;">
       <button class="btn" id="installBtn" style="display:none; border-color:#38bdf8; color:#38bdf8;">Uygulama Olarak Ekle</button>
       <button class="btn" onclick="loadStatus()">↻ Yenile</button>
@@ -249,13 +249,55 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    let cachedLiveApiUrl = new URLSearchParams(window.location.search).get("api") || "";
+    let lastConfigFetch = 0;
+
+    async function fetchJsonNoCache(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(url + sep + "t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
     async function loadStatus() {
+      const t0 = performance.now();
       try {
-        const res = await fetch("./status.json?t=" + Date.now(), { cache: "no-store" });
-        const data = await res.json();
+        const now = Date.now();
+        let data = null;
+        let usedLive = false;
+
+        // Her 60 sn'de bir (veya ilk açılışta) status.json içinden live_api_url bilgisini tazele
+        if (!cachedLiveApiUrl || now - lastConfigFetch > 60000) {
+          const baseCfg = await fetchJsonNoCache("./status.json");
+          lastConfigFetch = now;
+          if (baseCfg.live_api_url) {
+            cachedLiveApiUrl = baseCfg.live_api_url;
+          }
+          data = baseCfg;
+        }
+
+        // Canlı tünel varsa 5 saniyede bir doğrudan sıfır cache ile Colab L4'ten çek
+        if (cachedLiveApiUrl) {
+          try {
+            data = await fetchJsonNoCache(cachedLiveApiUrl);
+            usedLive = true;
+          } catch (tunnelErr) {
+            data = await fetchJsonNoCache("./status.json");
+          }
+        } else if (!data) {
+          data = await fetchJsonNoCache("./status.json");
+        }
+
+        const ms = Math.round(performance.now() - t0);
+        const clock = new Date().toLocaleTimeString("tr-TR");
+        document.getElementById("refreshInfo").textContent =
+          `Otomatik yenileme: 5 sn • Son çekim: ${clock} (${ms} ms${usedLive ? " • Canlı Tünel" : ""})`;
+
         document.getElementById("updatedAt").textContent = "Son güncelleme: " + data.updated_at;
-        document.getElementById("liveBadge").textContent = data.colab.status || "CANLI";
-        const isOffline = data.colab.qwen4_alive === false || Number(data.colab.vram_used_gb || 0) === 0;
+        document.getElementById("liveBadge").textContent = usedLive
+          ? "CANLI • 5 SN"
+          : (data.colab.status || "OTURUM KAPALI");
+        const isOffline = !usedLive && (data.colab.qwen4_alive === false || Number(data.colab.vram_used_gb || 0) === 0);
         const pill = document.getElementById("livePill");
         pill.classList.toggle("offline", isOffline);
 
@@ -305,12 +347,12 @@
           list.appendChild(card);
         }
       } catch (err) {
-        document.getElementById("updatedAt").textContent = "Veri okunamadı — tekrar deneniyor...";
+        document.getElementById("updatedAt").textContent = "Veri okunamadı — 5 sn içinde tekrar deneniyor...";
       }
     }
 
     loadStatus();
-    setInterval(loadStatus, 30000);
+    setInterval(loadStatus, 5000);
   </script>
 </body>
 </html>
