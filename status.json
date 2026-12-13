@@ -1,5 +1,5 @@
 {
-  "updated_at": "13.12.2026 17:15 TRT",
+  "updated_at": "13.12.2026 17:50 TRT",
   "colab": {
     "status": "AKTİF",
     "gpu": "NVIDIA L4 (Yüksek RAM)",
@@ -28,12 +28,12 @@
       "qwen4_plan": "4/4 Hazır",
       "video_status": "4/4 Sahne + finished.mp4 hazır",
       "video_state": "ok",
-      "progress": 85,
+      "progress": 95,
       "branding_status": "Logo ✓ • Banner ✓ (YouTube'da Yüklü)",
       "branding_state": "ok",
-      "auth_status": "OAuth Onayı Bekliyor",
-      "auth_state": "err",
-      "detail": "Kanal ID: UC3ulITrkDZDEczVArf6LxjA • Colab L4'te 4/4 sahne + finished.mp4 hazır; tek seferlik Google OAuth onayı sonrası otomatik yayınlanacak."
+      "auth_status": "OAuth Doğrulandı ✓",
+      "auth_state": "ok",
+      "detail": "Kanal ID: UC3ulITrkDZDEczVArf6LxjA • Colab L4'te 4/4 sahne + finished.mp4 hazır ve OAuth token doğrulandı; otomatik yayına hazır."
     },
     {
       "key": "curious_orbit",
@@ -58,12 +58,12 @@
       "qwen4_plan": "Hazır",
       "video_status": "FreeVideo kuyruğunda",
       "video_state": "warn",
-      "progress": 35,
+      "progress": 60,
       "branding_status": "Logo ✓ • Banner ✓ (YouTube'da Yüklü)",
       "branding_state": "ok",
-      "auth_status": "OAuth Onayı Bekliyor",
-      "auth_state": "err",
-      "detail": "Kanal ID: UCH8IywouO7ScPL-JQceOtJg • Qwen4 planı ve 15 bölüm şablonu hazır; Curious Orbit sonrası FreeVideo sırasına girecek."
+      "auth_status": "OAuth Doğrulandı ✓",
+      "auth_state": "ok",
+      "detail": "Kanal ID: UCH8IywouO7ScPL-JQceOtJg • Qwen4 planı ve OAuth token hazır; Curious Orbit sonrası FreeVideo sırasına girecek."
     },
     {
       "key": "is_teknolojisi",
