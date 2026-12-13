@@ -1,17 +1,22 @@
-const CACHE_NAME = "qwen4-yt-merkez-v1";
+const CACHE_NAME = "qwen4-yt-merkez-v2";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(clients.claim());
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => clients.claim())
+  );
 });
 
 self.addEventListener("fetch", (event) => {
-  // status.json her zaman ağdan taze çekilir
-  if (event.request.url.includes("status.json")) {
-    event.respondWith(fetch(event.request, { cache: "no-store" }));
+  if (event.request.url.includes("status.json") || event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" }).catch(() => caches.match(event.request))
+    );
     return;
   }
   event.respondWith(

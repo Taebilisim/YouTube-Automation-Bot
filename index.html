@@ -175,8 +175,15 @@
     .ch-detail {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
       margin-top: 9px;
+    }
+    .ch-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
     }
     .footer-card {
       background: var(--card2);
@@ -298,7 +305,7 @@
       <div class="bar-wrap"><div class="bar-fill" id="vramBar" style="width:0%"></div></div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Sistem RAM & CPU (%90 Hedef)</div>
+      <div class="kpi-label">Sistem RAM & CPU</div>
       <div class="kpi-val" id="ramVal">—</div>
       <div class="kpi-sub" id="engineText">—</div>
       <div class="bar-wrap"><div class="bar-fill" id="ramBar" style="width:0%"></div></div>
@@ -312,7 +319,7 @@
   <div class="chat-card">
     <div class="chat-head">
       <strong style="font-size:14px;">Qwen4 Asistanı</strong>
-      <span class="pill warn" id="chatStatus">Colab L4 Bekleniyor</span>
+      <span class="pill warn" id="chatStatus">Colab Bekleniyor</span>
     </div>
     <div class="chat-chips">
       <button class="chip" type="button" onclick="quickAsk('Son durumu özetle')">Son durumu özetle</button>
@@ -320,7 +327,7 @@
       <button class="chip" type="button" onclick="quickAsk('Sıradaki kanal hangisi?')">Sıradaki kanal hangisi?</button>
     </div>
     <div class="chat-log" id="chatMessages">
-      <div class="msg bot">Merhaba! Colab L4 oturumu ve Qwen4 canlı olduğunda buradan bana doğrudan soru sorabilirsiniz.</div>
+      <div class="msg bot">Merhaba! Colab oturumu ve Qwen4 canlı olduğunda buradan bana doğrudan soru sorabilirsiniz.</div>
     </div>
     <form class="chat-form" onsubmit="sendChat(event)">
       <input class="chat-input" id="chatInput" type="text" placeholder="Qwen4'e sorunuzu yazın..." autocomplete="off" />
@@ -361,6 +368,14 @@
       return await res.json();
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     async function loadStatus() {
       const t0 = performance.now();
       try {
@@ -368,7 +383,6 @@
         let data = null;
         let usedLive = false;
 
-        // Her 60 sn'de bir (veya ilk açılışta) status.json içinden live_api_url bilgisini tazele
         if (!cachedLiveApiUrl || now - lastConfigFetch > 60000) {
           const baseCfg = await fetchJsonNoCache("./status.json");
           lastConfigFetch = now;
@@ -378,7 +392,6 @@
           data = baseCfg;
         }
 
-        // Canlı tünel varsa 5 saniyede bir doğrudan sıfır cache ile Colab L4'ten çek
         if (cachedLiveApiUrl) {
           try {
             data = await fetchJsonNoCache(cachedLiveApiUrl);
@@ -405,23 +418,23 @@
 
         document.getElementById("gpuName").textContent =
           `${(data.colab.gpu || "GPU").replace("NVIDIA ", "")} • %${data.colab.gpu_util_pct ?? 0}`;
-        const pct = Math.min(100, Math.round((data.colab.vram_used_gb / data.colab.vram_total_gb) * 100));
+        const pct = Math.min(100, Math.round((data.colab.vram_used_gb / Math.max(0.1, data.colab.vram_total_gb)) * 100));
         document.getElementById("vramText").textContent =
           `VRAM: ${data.colab.vram_used_gb}/${data.colab.vram_total_gb} GB (%${pct} • Hedef %${data.colab.vram_target_pct ?? 90})`;
         document.getElementById("vramBar").style.width = pct + "%";
 
         const ramUsed = data.colab.ram_used_gb ?? 0.0;
-        const ramTotal = data.colab.ram_total_gb ?? 53.0;
-        const ramPct = Math.min(100, Math.round((ramUsed / ramTotal) * 100));
+        const ramTotal = data.colab.ram_total_gb ?? 51.0;
+        const ramPct = Math.min(100, Math.round((ramUsed / Math.max(0.1, ramTotal)) * 100));
         const cpuPct = data.colab.cpu_util_pct ?? 0;
         document.getElementById("ramVal").textContent = `${ramUsed}/${ramTotal} GB (%${ramPct})`;
         document.getElementById("ramBar").style.width = ramPct + "%";
         document.getElementById("engineText").textContent =
-          `CPU %${cpuPct} / Hedef %${data.colab.cpu_target_pct ?? 90} • ${data.colab.compute_units} birim • Qwen4 ${data.colab.qwen4_alive ? "Aktif" : "Kapalı"}`;
+          `${data.colab.video_engine || "Wan2.1-1.3B"} • CPU %${cpuPct} • Qwen4 ${data.colab.qwen4_alive ? "Aktif" : "Kapalı"}`;
 
         if (data.colab.notebook_url) {
           document.getElementById("colabLinkWrap").innerHTML =
-            `<a href="${data.colab.notebook_url}" target="_blank" rel="noopener">↗ Yeni %75–%80 Colab Defterini Aç</a>`;
+            `<a href="${escapeHtml(data.colab.notebook_url)}" target="_blank" rel="noopener">↗ Colab Otomasyon Defterini Aç</a>`;
         }
 
         const chatBadge = document.getElementById("chatStatus");
@@ -433,30 +446,46 @@
           chatBadge.textContent = "Tünel Açık • Qwen4 Başlıyor";
         } else {
           chatBadge.className = "pill warn";
-          chatBadge.textContent = "Colab L4 Bekleniyor";
+          chatBadge.textContent = "Colab Bekleniyor";
         }
 
         const list = document.getElementById("channelsList");
         list.innerHTML = "";
         for (const ch of data.channels) {
+          const stageLabel = ch.stage_label || ch.video_status || "Sırada";
+          const stageState = ch.stage_state || ch.video_state || "info";
+          const schedLabel = ch.schedule_label || "";
+          const doneCount = Number(ch.completed_count || 0);
+          const schedPillText = schedLabel
+            ? (doneCount > 0 ? `${schedLabel} • ${doneCount} Planlı` : schedLabel)
+            : (doneCount > 0 ? `${doneCount} Planlı` : "Otomatik Planlama");
+
+          const ids = ch.uploaded_ids || {};
+          const linksHtml = [];
+          if (ids.long) {
+            linksHtml.push(`<a href="https://youtu.be/${encodeURIComponent(ids.long)}" target="_blank" rel="noopener">↗ YouTube (Uzun)</a>`);
+          }
+          if (ids.short) {
+            linksHtml.push(`<a href="https://youtube.com/shorts/${encodeURIComponent(ids.short)}" target="_blank" rel="noopener">↗ YouTube (Shorts)</a>`);
+          }
+
           const card = document.createElement("div");
           card.className = "ch-card";
           card.innerHTML = `
             <div class="ch-top">
               <div>
-                <div class="ch-name">${ch.name}</div>
-                <div class="ch-handle">${ch.handle}</div>
+                <div class="ch-name">${escapeHtml(ch.name)}</div>
+                <div class="ch-handle">${escapeHtml(ch.handle)}</div>
               </div>
-              <span class="lang-tag">${ch.lang} • %${ch.progress}</span>
+              <span class="lang-tag">${escapeHtml(ch.lang)} • %${Number(ch.progress || 0)}</span>
             </div>
-            <div class="bar-wrap"><div class="bar-fill" style="width:${ch.progress}%"></div></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Number(ch.progress || 0)}%"></div></div>
             <div class="pills">
-              <span class="pill ok">Qwen4: ${ch.qwen4_plan}</span>
-              <span class="pill ${ch.video_state}">${ch.video_status}</span>
-              <span class="pill ${ch.branding_state}">${ch.branding_status}</span>
-              <span class="pill ${ch.auth_state}">${ch.auth_status}</span>
+              <span class="pill ${escapeHtml(stageState)}">${escapeHtml(stageLabel)}</span>
+              <span class="pill info">${escapeHtml(schedPillText)}</span>
             </div>
-            <div class="ch-detail">${ch.detail}</div>
+            <div class="ch-detail">${escapeHtml(ch.detail)}</div>
+            ${linksHtml.length ? `<div class="ch-links">${linksHtml.join("")}</div>` : ""}
           `;
           list.appendChild(card);
         }
@@ -491,7 +520,7 @@
       input.value = "";
 
       if (!cachedLiveApiUrl) {
-        appendMsg("bot", "Canlı Colab tüneli henüz bağlı değil. Colab L4 oturumu açıldığında mesajınız doğrudan Qwen4'e iletilecek.");
+        appendMsg("bot", "Canlı Colab tüneli henüz bağlı değil. Colab oturumu açıldığında mesajınız doğrudan Qwen4'e iletilecek.");
         return;
       }
 
