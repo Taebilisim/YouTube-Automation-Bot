@@ -205,15 +205,16 @@
 
   <div class="grid-2">
     <div class="kpi">
-      <div class="kpi-label">Colab GPU</div>
+      <div class="kpi-label">GPU Yükü & VRAM</div>
       <div class="kpi-val" id="gpuName">—</div>
       <div class="kpi-sub" id="vramText">—</div>
       <div class="bar-wrap"><div class="bar-fill" id="vramBar" style="width:0%"></div></div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">İşlem Birimi & Motor</div>
-      <div class="kpi-val" id="unitsVal">—</div>
+      <div class="kpi-label">Sistem RAM & CPU (%75 Hedef)</div>
+      <div class="kpi-val" id="ramVal">—</div>
       <div class="kpi-sub" id="engineText">—</div>
+      <div class="bar-wrap"><div class="bar-fill" id="ramBar" style="width:0%"></div></div>
     </div>
   </div>
 
@@ -249,13 +250,20 @@
         const data = await res.json();
         document.getElementById("updatedAt").textContent = "Son güncelleme: " + data.updated_at;
         document.getElementById("liveBadge").textContent = data.colab.status || "CANLI";
-        document.getElementById("gpuName").textContent = "NVIDIA L4";
+        document.getElementById("gpuName").textContent =
+          `L4 • GPU %${data.colab.gpu_util_pct ?? 100}`;
         const pct = Math.min(100, Math.round((data.colab.vram_used_gb / data.colab.vram_total_gb) * 100));
-        document.getElementById("vramText").textContent = `VRAM: ${data.colab.vram_used_gb} / ${data.colab.vram_total_gb} GB (${pct}%)`;
+        document.getElementById("vramText").textContent =
+          `VRAM: ${data.colab.vram_used_gb}/${data.colab.vram_total_gb} GB (%${pct} • Hedef %${data.colab.vram_target_pct ?? 75})`;
         document.getElementById("vramBar").style.width = pct + "%";
-        document.getElementById("unitsVal").textContent = data.colab.compute_units + " birim";
+
+        const ramUsed = data.colab.ram_used_gb ?? 10.1;
+        const ramTotal = data.colab.ram_total_gb ?? 53.0;
+        const ramPct = Math.min(100, Math.round((ramUsed / ramTotal) * 100));
+        document.getElementById("ramVal").textContent = `${ramUsed}/${ramTotal} GB`;
+        document.getElementById("ramBar").style.width = ramPct + "%";
         document.getElementById("engineText").textContent =
-          `Qwen4: ${data.colab.qwen4_alive ? "Aktif" : "Kapalı"} • FreeVideo: ${data.colab.freevideo_running ? "Çalışıyor" : "Beklemede"}`;
+          `CPU Hedef: %${data.colab.cpu_target_pct ?? 75} • ${data.colab.compute_units} birim • Qwen4 ${data.colab.qwen4_alive ? "Aktif" : "Kapalı"}`;
 
         if (data.colab.notebook_url) {
           document.getElementById("colabLinkWrap").innerHTML =

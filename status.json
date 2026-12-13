@@ -1,15 +1,22 @@
 {
-  "updated_at": "13.12.2026 17:58 TRT",
+  "updated_at": "13.12.2026 18:08 TRT",
   "colab": {
-    "status": "AKTİF",
+    "status": "AKTİF (%75 PROFİL)",
     "gpu": "NVIDIA L4 (Yüksek RAM)",
+    "gpu_util_pct": 100,
     "vram_used_gb": 9.9,
     "vram_total_gb": 22.5,
+    "vram_target_pct": 75,
+    "ram_used_gb": 10.1,
+    "ram_total_gb": 53.0,
+    "ram_target_pct": 75,
+    "cpu_target_pct": 75,
+    "performance_mode": "balanced_75 (CPU offload kapalı, TF32 açık, %75 CPU/RAM/VRAM)",
     "compute_units": 188.47,
     "burn_rate_per_hour": 2.73,
     "qwen4_alive": true,
     "freevideo_running": true,
-    "notebook_url": "https://colab.research.google.com/drive/1GvI1Kzz9wlmqTYQRbyXMuHxygvKAsulZ"
+    "notebook_url": "https://colab.research.google.com/drive/1NZ87sw3-0E6iKBlBgtQy-GgBGQLQwmri"
   },
   "summary": {
     "plans_done": 4,
