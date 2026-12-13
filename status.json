@@ -1,17 +1,17 @@
 {
-    "updated_at":  "13.12.2026 22:34:44 TRT",
+    "updated_at":  "13.12.2026 22:38:11 TRT",
     "live_api_url":  "https://mechanical-anywhere-nickel-chicago.trycloudflare.com/status.json",
     "colab":  {
                   "status":  "CANLI • 5 SN AKIŞ",
                   "gpu":  "Tesla T4",
                   "gpu_util_pct":  0,
-                  "vram_used_gb":  3.5,
+                  "vram_used_gb":  14.56,
                   "vram_total_gb":  15.0,
                   "vram_target_pct":  90,
-                  "ram_used_gb":  10.0,
+                  "ram_used_gb":  7.3,
                   "ram_total_gb":  51.0,
                   "ram_target_pct":  90,
-                  "cpu_util_pct":  66,
+                  "cpu_util_pct":  0,
                   "cpu_target_pct":  90,
                   "performance_mode":  "performance_90_parallel",
                   "video_engine":  "Wan2.1-1.3B (4-bit CUDA)",
@@ -24,20 +24,20 @@
                          "name":  "Boyasız Hatasız",
                          "handle":  "@BoyasizHatasizTV",
                          "lang":  "TR",
-                         "stage":  "sahne_uretimde",
-                         "stage_label":  "Sahne 0/4 (Sahne 1/4 çiziliyor)",
-                         "stage_state":  "info",
+                         "stage":  "sirada",
+                         "stage_label":  "Sırada • Üretim Bekleniyor",
+                         "stage_state":  "warn",
                          "scenes_done":  0,
                          "scenes_total":  4,
                          "progress":  0,
                          "schedule_label":  "TR • 18:30 / 20:30 TRT",
                          "completed_count":  0,
-                         "title":  "Fırat ve Kamil Usta\u0027ın Yeni Hikayesi",
+                         "title":  "Yeni bölüm hazırlanıyor",
                          "next_publish_local":  "",
                          "uploaded_ids":  {
 
                                           },
-                         "detail":  "Bölüm: Fırat ve Kamil Usta\u0027ın Yeni Hikayesi"
+                         "detail":  "Bölüm: Yeni bölüm hazırlanıyor"
                      },
                      {
                          "key":  "is_teknolojisi",
@@ -52,12 +52,12 @@
                          "progress":  0,
                          "schedule_label":  "TR • 19:30 TRT",
                          "completed_count":  0,
-                         "title":  "Excel\u0027de Hacim Formülü Hızla Hesapla!",
+                         "title":  "Yeni bölüm hazırlanıyor",
                          "next_publish_local":  "",
                          "uploaded_ids":  {
 
                                           },
-                         "detail":  "Bölüm: Excel\u0027de Hacim Formülü Hızla Hesapla!"
+                         "detail":  "Bölüm: Yeni bölüm hazırlanıyor"
                      },
                      {
                          "key":  "curious_orbit",
@@ -72,12 +72,12 @@
                          "progress":  0,
                          "schedule_label":  "US • 14:00 / 17:00 EST",
                          "completed_count":  0,
-                         "title":  "The Recent Discovery That Could Rewrite Space History",
+                         "title":  "Yeni bölüm hazırlanıyor",
                          "next_publish_local":  "",
                          "uploaded_ids":  {
 
                                           },
-                         "detail":  "Bölüm: The Recent Discovery That Could Rewrite Space History"
+                         "detail":  "Bölüm: Yeni bölüm hazırlanıyor"
                      },
                      {
                          "key":  "wealth_math_lab",
@@ -92,12 +92,12 @@
                          "progress":  0,
                          "schedule_label":  "US • 15:00 / 12:00 \u0026 18:00 EST",
                          "completed_count":  0,
-                         "title":  "Maximize Your Retirement Savings: Smart Tips for Financial Freedom",
+                         "title":  "Yeni bölüm hazırlanıyor",
                          "next_publish_local":  "",
                          "uploaded_ids":  {
 
                                           },
-                         "detail":  "Bölüm: Maximize Your Retirement Savings: Smart Tips for Financial Freedom"
+                         "detail":  "Bölüm: Yeni bölüm hazırlanıyor"
                      }
                  ]
 }
