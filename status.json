@@ -1,0 +1,84 @@
+{
+  "updated_at": "13.12.2026 17:15 TRT",
+  "colab": {
+    "status": "AKTİF",
+    "gpu": "NVIDIA L4 (Yüksek RAM)",
+    "vram_used_gb": 9.9,
+    "vram_total_gb": 22.5,
+    "compute_units": 188.47,
+    "burn_rate_per_hour": 2.73,
+    "qwen4_alive": true,
+    "freevideo_running": true,
+    "notebook_url": "https://colab.research.google.com/drive/1GvI1Kzz9wlmqTYQRbyXMuHxygvKAsulZ"
+  },
+  "summary": {
+    "plans_done": 4,
+    "plans_total": 4,
+    "branding_ready": 4,
+    "branding_total": 4,
+    "moving_videos_done": 2,
+    "new_published": 0
+  },
+  "channels": [
+    {
+      "key": "boyasiz_hatasiz",
+      "name": "Boyasız Hatasız",
+      "handle": "@BoyasizHatasizTV",
+      "lang": "TR",
+      "qwen4_plan": "4/4 Hazır",
+      "video_status": "4/4 Sahne + finished.mp4 hazır",
+      "video_state": "ok",
+      "progress": 85,
+      "branding_status": "Logo ✓ • Banner ✓ (YouTube'da Yüklü)",
+      "branding_state": "ok",
+      "auth_status": "OAuth Onayı Bekliyor",
+      "auth_state": "err",
+      "detail": "Kanal ID: UC3ulITrkDZDEczVArf6LxjA • Colab L4'te 4/4 sahne + finished.mp4 hazır; tek seferlik Google OAuth onayı sonrası otomatik yayınlanacak."
+    },
+    {
+      "key": "curious_orbit",
+      "name": "Curious Orbit",
+      "handle": "@CuriousOrbit",
+      "lang": "EN",
+      "qwen4_plan": "Hazır",
+      "video_status": "1. Video bitti, 2. Video işleniyor",
+      "video_state": "info",
+      "progress": 70,
+      "branding_status": "Logo ✓ • Banner Eksik (Dosya Hazır)",
+      "branding_state": "warn",
+      "auth_status": "OAuth Doğrulandı (24-26 Ara Planlı)",
+      "auth_state": "ok",
+      "detail": "Kanal ID: UCTeZQGz9lzj7SUo4UPPLBBQ • CuriousOrbit1v0.mp4 bitti, CuriousOrbit2v0 aktif üretiliyor. Banner PNG hazır."
+    },
+    {
+      "key": "wealth_math_lab",
+      "name": "Wealth Math Lab",
+      "handle": "@WealthMathLab",
+      "lang": "EN",
+      "qwen4_plan": "Hazır",
+      "video_status": "FreeVideo kuyruğunda",
+      "video_state": "warn",
+      "progress": 35,
+      "branding_status": "Logo ✓ • Banner ✓ (YouTube'da Yüklü)",
+      "branding_state": "ok",
+      "auth_status": "OAuth Onayı Bekliyor",
+      "auth_state": "err",
+      "detail": "Kanal ID: UCH8IywouO7ScPL-JQceOtJg • Qwen4 planı ve 15 bölüm şablonu hazır; Curious Orbit sonrası FreeVideo sırasına girecek."
+    },
+    {
+      "key": "is_teknolojisi",
+      "name": "1 Dakikada İş Teknolojisi",
+      "handle": "@1DakikadaIsTeknolojisi",
+      "lang": "TR",
+      "qwen4_plan": "Hazır",
+      "video_status": "FreeVideo kuyruğunda",
+      "video_state": "warn",
+      "progress": 45,
+      "branding_status": "Logo ✓ • Banner Eksik (Dosya Hazır)",
+      "branding_state": "warn",
+      "auth_status": "Token Drive'a Aktarıldı",
+      "auth_state": "ok",
+      "detail": "Kanal ID: UC7zeKpKCCe3ml9j81EK2C0w • Sabit görselli eski GitHub işi durduruldu; hareketli FreeVideo kuyruğunda, banner PNG hazır."
+    }
+  ]
+}
