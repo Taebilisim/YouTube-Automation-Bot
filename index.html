@@ -404,7 +404,7 @@
         pill.classList.toggle("offline", isOffline);
 
         document.getElementById("gpuName").textContent =
-          `L4 • GPU %${data.colab.gpu_util_pct ?? 0}`;
+          `${(data.colab.gpu || "GPU").replace("NVIDIA ", "")} • %${data.colab.gpu_util_pct ?? 0}`;
         const pct = Math.min(100, Math.round((data.colab.vram_used_gb / data.colab.vram_total_gb) * 100));
         document.getElementById("vramText").textContent =
           `VRAM: ${data.colab.vram_used_gb}/${data.colab.vram_total_gb} GB (%${pct} • Hedef %${data.colab.vram_target_pct ?? 80})`;
