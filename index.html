@@ -63,9 +63,14 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .live-pill.offline {
+      background: var(--err-bg);
+      color: var(--err);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
     .dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--ok);
+      background: currentColor;
       animation: pulse 1.6s infinite;
     }
     @keyframes pulse {
@@ -192,7 +197,7 @@
       <div class="title">YouTube Qwen4 Merkez</div>
       <div class="subtitle" id="updatedAt">Yükleniyor...</div>
     </div>
-    <div class="live-pill"><span class="dot"></span><span id="liveBadge">CANLI</span></div>
+    <div class="live-pill" id="livePill"><span class="dot"></span><span id="liveBadge">CANLI</span></div>
   </div>
 
   <div class="toolbar">
@@ -250,24 +255,29 @@
         const data = await res.json();
         document.getElementById("updatedAt").textContent = "Son güncelleme: " + data.updated_at;
         document.getElementById("liveBadge").textContent = data.colab.status || "CANLI";
+        const isOffline = data.colab.qwen4_alive === false || Number(data.colab.vram_used_gb || 0) === 0;
+        const pill = document.getElementById("livePill");
+        pill.classList.toggle("offline", isOffline);
+
         document.getElementById("gpuName").textContent =
-          `L4 • GPU %${data.colab.gpu_util_pct ?? 100}`;
+          `L4 • GPU %${data.colab.gpu_util_pct ?? 0}`;
         const pct = Math.min(100, Math.round((data.colab.vram_used_gb / data.colab.vram_total_gb) * 100));
         document.getElementById("vramText").textContent =
-          `VRAM: ${data.colab.vram_used_gb}/${data.colab.vram_total_gb} GB (%${pct} • Hedef %${data.colab.vram_target_pct ?? 75})`;
+          `VRAM: ${data.colab.vram_used_gb}/${data.colab.vram_total_gb} GB (%${pct} • Hedef %${data.colab.vram_target_pct ?? 80})`;
         document.getElementById("vramBar").style.width = pct + "%";
 
-        const ramUsed = data.colab.ram_used_gb ?? 10.1;
+        const ramUsed = data.colab.ram_used_gb ?? 0.0;
         const ramTotal = data.colab.ram_total_gb ?? 53.0;
         const ramPct = Math.min(100, Math.round((ramUsed / ramTotal) * 100));
-        document.getElementById("ramVal").textContent = `${ramUsed}/${ramTotal} GB`;
+        const cpuPct = data.colab.cpu_util_pct ?? 0;
+        document.getElementById("ramVal").textContent = `${ramUsed}/${ramTotal} GB (%${ramPct})`;
         document.getElementById("ramBar").style.width = ramPct + "%";
         document.getElementById("engineText").textContent =
-          `CPU Hedef: %${data.colab.cpu_target_pct ?? 75} • ${data.colab.compute_units} birim • Qwen4 ${data.colab.qwen4_alive ? "Aktif" : "Kapalı"}`;
+          `CPU %${cpuPct} / Hedef %${data.colab.cpu_target_pct ?? 80} • ${data.colab.compute_units} birim • Qwen4 ${data.colab.qwen4_alive ? "Aktif" : "Kapalı"}`;
 
         if (data.colab.notebook_url) {
           document.getElementById("colabLinkWrap").innerHTML =
-            `<a href="${data.colab.notebook_url}" target="_blank" rel="noopener">↗ Aktif Colab Defterini Aç</a>`;
+            `<a href="${data.colab.notebook_url}" target="_blank" rel="noopener">↗ Yeni %75–%80 Colab Defterini Aç</a>`;
         }
 
         const list = document.getElementById("channelsList");
