@@ -1,5 +1,5 @@
 {
-  "updated_at": "13.12.2026 17:50 TRT",
+  "updated_at": "13.12.2026 17:58 TRT",
   "colab": {
     "status": "AKTİF",
     "gpu": "NVIDIA L4 (Yüksek RAM)",
@@ -43,12 +43,12 @@
       "qwen4_plan": "Hazır",
       "video_status": "1. Video bitti, 2. Video işleniyor",
       "video_state": "info",
-      "progress": 70,
-      "branding_status": "Logo ✓ • Banner Eksik (Dosya Hazır)",
-      "branding_state": "warn",
+      "progress": 80,
+      "branding_status": "Logo ✓ • Banner ✓ (YouTube'da Yüklü)",
+      "branding_state": "ok",
       "auth_status": "OAuth Doğrulandı (24-26 Ara Planlı)",
       "auth_state": "ok",
-      "detail": "Kanal ID: UCTeZQGz9lzj7SUo4UPPLBBQ • CuriousOrbit1v0.mp4 bitti, CuriousOrbit2v0 aktif üretiliyor. Banner PNG hazır."
+      "detail": "Kanal ID: UCTeZQGz9lzj7SUo4UPPLBBQ • Banner YouTube'a uygulandı; CuriousOrbit1v0.mp4 bitti, 2. video L4'te üretiliyor."
     },
     {
       "key": "wealth_math_lab",
@@ -73,12 +73,12 @@
       "qwen4_plan": "Hazır",
       "video_status": "FreeVideo kuyruğunda",
       "video_state": "warn",
-      "progress": 45,
-      "branding_status": "Logo ✓ • Banner Eksik (Dosya Hazır)",
-      "branding_state": "warn",
-      "auth_status": "Token Drive'a Aktarıldı",
+      "progress": 65,
+      "branding_status": "Logo ✓ • Banner ✓ (YouTube'da Yüklü)",
+      "branding_state": "ok",
+      "auth_status": "OAuth Doğrulandı ✓",
       "auth_state": "ok",
-      "detail": "Kanal ID: UC7zeKpKCCe3ml9j81EK2C0w • Sabit görselli eski GitHub işi durduruldu; hareketli FreeVideo kuyruğunda, banner PNG hazır."
+      "detail": "Kanal ID: UC7zeKpKCCe3ml9j81EK2C0w • Banner YouTube'a uygulandı ve OAuth doğrulandı; hareketli FreeVideo kuyruğunda."
     }
   ]
 }
