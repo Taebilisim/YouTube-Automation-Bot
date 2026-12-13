@@ -1,4 +1,4 @@
-const CACHE_NAME = "qwen4-yt-merkez-v2";
+const CACHE_NAME = "qwen4-yt-merkez-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
