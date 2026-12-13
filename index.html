@@ -189,6 +189,88 @@
       margin-top: 8px;
     }
     a { color: var(--info); text-decoration: none; }
+    .chat-card {
+      background: var(--card);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .chat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      background: var(--card2);
+      color: var(--info);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-log {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      background: #0b1122;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .msg {
+      padding: 9px 11px;
+      border-radius: 12px;
+      max-width: 88%;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      background: #0b1122;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--info); }
+    .btn-primary {
+      background: #0ea5e9;
+      color: #090d1a;
+      border: none;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -216,7 +298,7 @@
       <div class="bar-wrap"><div class="bar-fill" id="vramBar" style="width:0%"></div></div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">Sistem RAM & CPU (%75 Hedef)</div>
+      <div class="kpi-label">Sistem RAM & CPU (%75-80 Hedef)</div>
       <div class="kpi-val" id="ramVal">—</div>
       <div class="kpi-sub" id="engineText">—</div>
       <div class="bar-wrap"><div class="bar-fill" id="ramBar" style="width:0%"></div></div>
@@ -225,6 +307,26 @@
 
   <div class="section-title">4 YouTube Kanalı Canlı Takip</div>
   <div id="channelsList"></div>
+
+  <div class="section-title">Qwen4 ile Canlı İletişim</div>
+  <div class="chat-card">
+    <div class="chat-head">
+      <strong style="font-size:14px;">Qwen4 Asistanı</strong>
+      <span class="pill warn" id="chatStatus">Colab L4 Bekleniyor</span>
+    </div>
+    <div class="chat-chips">
+      <button class="chip" type="button" onclick="quickAsk('Son durumu özetle')">Son durumu özetle</button>
+      <button class="chip" type="button" onclick="quickAsk('Boyasız Hatasız için yeni bölüm fikri ver')">Boyasız Hatasız için yeni bölüm fikri</button>
+      <button class="chip" type="button" onclick="quickAsk('Sıradaki kanal hangisi?')">Sıradaki kanal hangisi?</button>
+    </div>
+    <div class="chat-log" id="chatMessages">
+      <div class="msg bot">Merhaba! Colab L4 oturumu ve Qwen4 canlı olduğunda buradan bana doğrudan soru sorabilirsiniz.</div>
+    </div>
+    <form class="chat-form" onsubmit="sendChat(event)">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Qwen4'e sorunuzu yazın..." autocomplete="off" />
+      <button class="btn btn-primary" id="chatSendBtn" type="submit">Gönder</button>
+    </form>
+  </div>
 
   <div class="footer-card">
     <strong>Xiaomi 15T Uygulama İpucu:</strong> Chrome sağ üst menüden <strong>"Ana ekrana ekle"</strong> diyerek bu paneli telefonunuza tam ekran uygulama olarak kurabilirsiniz.
@@ -322,6 +424,18 @@
             `<a href="${data.colab.notebook_url}" target="_blank" rel="noopener">↗ Yeni %75–%80 Colab Defterini Aç</a>`;
         }
 
+        const chatBadge = document.getElementById("chatStatus");
+        if (usedLive && data.colab.qwen4_alive) {
+          chatBadge.className = "pill ok";
+          chatBadge.textContent = "Qwen4 Bağlı";
+        } else if (usedLive) {
+          chatBadge.className = "pill info";
+          chatBadge.textContent = "Tünel Açık • Qwen4 Başlıyor";
+        } else {
+          chatBadge.className = "pill warn";
+          chatBadge.textContent = "Colab L4 Bekleniyor";
+        }
+
         const list = document.getElementById("channelsList");
         list.innerHTML = "";
         for (const ch of data.channels) {
@@ -348,6 +462,60 @@
         }
       } catch (err) {
         document.getElementById("updatedAt").textContent = "Veri okunamadı — 5 sn içinde tekrar deneniyor...";
+      }
+    }
+
+    const chatHistory = [];
+    function appendMsg(role, text) {
+      const box = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = "msg " + (role === "user" ? "user" : "bot");
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function quickAsk(txt) {
+      document.getElementById("chatInput").value = txt;
+      sendChat(new Event("submit"));
+    }
+
+    async function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const btn = document.getElementById("chatSendBtn");
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      appendMsg("user", msg);
+      input.value = "";
+
+      if (!cachedLiveApiUrl) {
+        appendMsg("bot", "Canlı Colab tüneli henüz bağlı değil. Colab L4 oturumu açıldığında mesajınız doğrudan Qwen4'e iletilecek.");
+        return;
+      }
+
+      const chatUrl = cachedLiveApiUrl.replace(/\/status\.json(\?.*)?$/, "/chat");
+      btn.disabled = true;
+      btn.textContent = "Yazıyor...";
+      try {
+        const res = await fetch(chatUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg, history: chatHistory.slice(-6) }),
+        });
+        const data = await res.json();
+        const reply = data.reply || "Yanıt alınamadı.";
+        appendMsg("bot", reply);
+        if (!data.offline) {
+          chatHistory.push({ role: "user", content: msg });
+          chatHistory.push({ role: "assistant", content: reply });
+        }
+      } catch (err) {
+        appendMsg("bot", "Qwen4 tüneline ulaşılamadı; Colab oturumunu kontrol edin.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gönder";
       }
     }
 
